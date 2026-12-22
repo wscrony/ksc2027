@@ -17,7 +17,8 @@ st.html("""
         padding: 0;
         max-width: none;
     }
-    [data-testid="stMain"] iframe[title="Keynote slides with Korean speaker notes"] {
+    [data-testid="stMain"] [data-testid="stElementContainer"]:has(iframe[data-testid="stIFrame"]),
+    [data-testid="stMain"] iframe[data-testid="stIFrame"] {
         display: block;
         width: 100%;
         height: 100vh;
@@ -30,5 +31,5 @@ st.iframe(
     DECK,
     height=720,
     tab_index=0,
-    alt="Keynote slides with Korean speaker notes",
+    alt=TITLE,
 )
