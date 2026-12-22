@@ -27,9 +27,17 @@ st.html("""
     }
 </style>
 """)
-st.iframe(
-    DECK,
-    height=720,
-    tab_index=0,
-    alt=TITLE,
+
+
+def keynote():
+    st.iframe(DECK, height=720, tab_index=0, alt=TITLE)
+
+
+page = st.navigation(
+    [
+        st.Page(keynote, title=TITLE, default=True),
+        st.Page("subtitle.py", title="한국어 자막", url_path="subtitle"),
+    ],
+    position="hidden",
 )
+page.run()
